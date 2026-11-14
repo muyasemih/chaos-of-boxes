@@ -21,7 +21,7 @@ Chaos of Boxes is a chaotic couch + online party game. Players fight on arenas f
 
 ## 🛠️ Technical Highlights
 
-The most interesting part of this project is the **custom netcode**, written from scratch instead of using an off-the-shelf networking library:
+The most interesting part of this project is its **custom netcode**, built without an off-the-shelf networking library:
 
 - **Host-authoritative architecture** — the host simulates the game; clients send only inputs
 - **State snapshots at 30 Hz** — the full visible game state is serialized and sent to clients
