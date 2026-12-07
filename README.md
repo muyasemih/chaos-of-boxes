@@ -1,39 +1,13 @@
-# 📦 Chaos of Boxes
+# Chaos of Boxes
 
-> A physics-based multiplayer party brawler — grab weapons, dodge banana peels and knock your friends off a living, moving arena.
+A 2–4 player party brawler built with Unity 6 and C#. Crates rain onto the arena carrying weapons like rubber chickens and boomerang fish. In Classic mode, one hit can end your round. The last player standing wins.
 
-**Status:** In development · Coming to Steam · Built with **Unity 6 (C#)**
+**Steamworks identity verification is pending.** The planned release platform is Windows via Steam.
 
-> 🔒 This is a **showcase repository**. The game is a commercial project, so the source code and assets are kept private.
-> Code samples or a walkthrough can be shared with recruiters on request.
+Play on the same computer or online through a Steam lobby. Two players can share a computer in an online match, and bots can fill empty slots. Each arena changes the fight: piano keys collapse underfoot, and a toaster can launch a player into the air.
 
----
+## Jumping from a moving platform
 
-## 🎮 About the Game
+In an online round, waiting for the host to confirm a jump would make the button feel late. The client moves its own character as soon as it reads the input. When the host sends an update, the client starts from the position the host recorded and replays the inputs the host has yet to acknowledge. A moving platform makes this trickier. Replaying the jump against the platform’s current position could put the floor somewhere else at takeoff. During replay, the client moves the platform to its position at each simulation step before moving the character. This prediction only covers locally controlled players. Opponents move toward positions received from the host, and the host’s state settles disagreements.
 
-Chaos of Boxes is a chaotic couch + online party game. Players fight on arenas full of interactive objects — moving platforms, piano keys, toasters, candles — and use whatever they can pick up to win the round.
-
-- ⚔️ Weapon pickups, bombs, banana traps and throwable crates
-- 🏠 Dynamic arenas with interactive, moving pieces
-- 🤖 AI bots to fill empty slots
-- 🛋️ Local multiplayer (2 players per PC) **and** online play at the same time
-- 🏆 Steam achievements
-
-## 🛠️ Technical Highlights
-
-The most interesting part of this project is its **custom netcode**, built without an off-the-shelf networking library:
-
-- **Host-authoritative architecture** — the host simulates the game; clients send only inputs
-- **State snapshots at 30 Hz** — the full visible game state is serialized and sent to clients
-- **Client-side prediction & reconciliation** — the local player is predicted and re-simulated when the authoritative snapshot arrives, keeping controls responsive under latency
-- **Pluggable transport layer** — raw **UDP** transport for direct connections and a **Steam** transport for online lobbies, behind a common interface
-- Custom binary protocol, timeouts and ping measurement
-- Data-driven design for characters and weapons
-
-## 📸 Media
-
-_Gameplay GIFs and screenshots coming soon._
-
----
-
-👤 Developed by **[Yener Topal](https://github.com/muyasemih)** · Muya Games
+Developed by [Yener Topal](https://github.com/muyasemih) · Muya Games. This repository documents the commercial game. Its source and assets are private.
